@@ -359,8 +359,8 @@ export const securityService = {
         entries: Array.from(imageData.entries()).map(([key, value]) => [key, value instanceof File ? `File: ${value.name}` : value])
       });
 
-      // Usar endpoint específico para procesamiento de imágenes
-      const response = await api.post<ControlAccesoResponse>(endpoints.security.procesarImagenIA || endpoints.security.controlVehicularIA, imageData, {
+      // Usar endpoint que SÍ funciona según los logs de debug
+      const response = await api.post<ControlAccesoResponse>(endpoints.security.controlVehicularIA, imageData, {
         headers: { 
           'Content-Type': 'multipart/form-data',
           // X-API-KEY ya está incluida globalmente

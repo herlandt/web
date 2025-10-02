@@ -100,12 +100,15 @@ export default function VideoProcessor({ onDetection }: VideoProcessorProps) {
         // Intento estándar primero
         const formData = new FormData();
         formData.append('imagen', frameBlob, 'frame.jpg');
+        // ✅ AGREGAR EL CAMPO 'placa' REQUERIDO POR EL BACKEND
+        formData.append('placa', 'VIDEO-001'); // Placa identificadora para procesamiento de video
 
         console.log('📸 Enviando frame al servidor...');
         console.log('📦 FormData preparado:', {
           size: frameBlob.size,
           type: frameBlob.type,
-          filename: 'frame.jpg'
+          filename: 'frame.jpg',
+          placa: 'VIDEO-001'
         });
         
         const response = await securityService.controlVehicularIAImagen(formData);

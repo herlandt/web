@@ -36,6 +36,8 @@ export async function testVideoEndpoints(frameBlob: Blob) {
       
       const formData = new FormData();
       formData.append(config.fieldName, frameBlob, 'frame.jpg');
+      // ✅ AGREGAR EL CAMPO 'placa' REQUERIDO POR EL BACKEND
+      formData.append('placa', 'DEBUG-VIDEO-001');
       
       const response = await fetch(config.url, {
         method: 'POST',
