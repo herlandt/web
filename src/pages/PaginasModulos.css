@@ -769,3 +769,305 @@
     gap: 4px;
   }
 }
+
+/* ===== ESTILOS ESPECÍFICOS PARA AVISOS ===== */
+
+/* Página de detalles del aviso */
+.aviso-detalle {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+}
+
+.aviso-content {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.aviso-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+.aviso-meta > div {
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.aviso-contenido {
+  margin-top: 20px;
+}
+
+.aviso-contenido h3 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.contenido-texto {
+  line-height: 1.6;
+  color: #495057;
+  font-size: 16px;
+}
+
+.contenido-texto p {
+  margin-bottom: 10px;
+}
+
+/* Estadísticas de avisos */
+.estadisticas-container {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+}
+
+.estadisticas-container h3 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.stat-numero {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.lecturas-detalle {
+  margin-top: 20px;
+}
+
+.lecturas-detalle h4 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+/* Badges mejorados */
+.badge-success {
+  background: #28a745;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge {
+  background: #6c757d;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Botón ver detalles */
+.btn-ver {
+  background: #17a2b8;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.btn-ver:hover {
+  background: #138496;
+  color: white;
+  text-decoration: none;
+}
+
+/* ===== ESTILOS ESPECÍFICOS PARA VEHÍCULOS (SEGURIDAD) ===== */
+
+/* Botón eliminar para vehículos */
+.btn-eliminar {
+  background: #dc3545;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-eliminar:hover {
+  background: #c82333;
+}
+
+/* Estilos para el campo de placa */
+input[name="placa"] {
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* Estilos para selectores en modales */
+.form-group select {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.form-group select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.form-group select option {
+  padding: 8px;
+}
+
+/* Mensaje informativo en modal de vehículos */
+.modal-body p {
+  margin-bottom: 20px;
+  color: #6c757d;
+  font-style: italic;
+  background: #f8f9fa;
+  padding: 10px;
+  border-radius: 4px;
+  border-left: 4px solid #007bff;
+}
+
+/* Responsive para avisos */
+@media (max-width: 768px) {
+  .aviso-detalle {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .aviso-meta {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .aviso-content {
+    padding: 20px;
+  }
+}
+
+/* ===== ESTILOS ESPECÍFICOS PARA VEHICLE TESTING ===== */
+
+.info-banner {
+  background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+  border: 1px solid #90caf9;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-left: 20px;
+  font-style: italic;
+  color: #1565c0;
+}
+
+.testing-info {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e1e5e9;
+  margin-bottom: 20px;
+}
+
+.testing-info h3 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.testing-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.testing-info li {
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.testing-info li:last-child {
+  border-bottom: none;
+}
+
+.testing-notes {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e1e5e9;
+  margin-top: 20px;
+}
+
+.testing-notes h3 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.note-card {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+.note-card h4 {
+  color: #495057;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.note-card p {
+  color: #6c757d;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.note-card code {
+  background: #e9ecef;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+}

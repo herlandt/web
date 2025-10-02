@@ -1,9 +1,9 @@
 import { useState, useEffect, createContext, useContext } from 'react';
 import { authService } from '../services/api';
-import type { User } from '../services/api';
+import type { UserProfile } from '../services/api';
 
 interface AuthContextType {
-  user: User | null;
+  user: UserProfile | null;
   loading: boolean;
   login: (username: string, password: string) => Promise<boolean>;
   logout: () => void;
@@ -13,7 +13,6 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// Export AuthContext for use in AuthProvider
 export { AuthContext };
 
 export function useAuth() {
@@ -24,59 +23,47 @@ export function useAuth() {
   return context;
 }
 
-// Role-based access control hook
 export function usePermissions() {
   const { hasRole } = useAuth();
 
+  // SOLUCIÓN: Ajustar los permisos a la lógica correcta.
+  // El rol 'propietario' es el administrador.
   return {
-    canAccessFinance: hasRole('PROPIETARIO') || hasRole('RESIDENTE'),
-    canAccessSecurity: hasRole('PROPIETARIO') || hasRole('SEGURIDAD'),
-    canAccessMaintenance: hasRole('PROPIETARIO') || hasRole('MANTENIMIENTO'),
-    canManageUsers: hasRole('PROPIETARIO'),
-    canCreateTickets: hasRole('PROPIETARIO') || hasRole('RESIDENTE'),
-    canAssignTickets: hasRole('PROPIETARIO') || hasRole('MANTENIMIENTO'),
-    isAdmin: hasRole('PROPIETARIO'),
-    isResident: hasRole('RESIDENTE'),
-    isSecurity: hasRole('SEGURIDAD'),
-    isMaintenance: hasRole('MANTENIMIENTO'),
+    canAccessFinance: hasRole('propietario') || hasRole('residente') || hasRole('inquilino'),
+    canAccessSecurity: hasRole('propietario') || hasRole('seguridad'),
+    canAccessMaintenance: hasRole('propietario') || hasRole('mantenimiento') || hasRole('residente') || hasRole('inquilino'),
+    canManageUsers: hasRole('propietario'), // <-- SOLO el propietario puede gestionar usuarios
+    canCreateTickets: hasRole('propietario') || hasRole('residente') || hasRole('inquilino'),
+    isAdmin: hasRole('propietario'),
   };
 }
 
-// Authentication state management hook
 export function useAuthState() {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
-  const [initialized, setInitialized] = useState(false);
 
   useEffect(() => {
-    // Evitar múltiples inicializaciones
-    if (initialized) return;
-    
-    console.log('🔍 Verificando autenticación inicial...');
-    
-    // Check if user is already logged in
-    const token = localStorage.getItem('authToken');
-    if (token) {
-      console.log('🎟️ Token encontrado, obteniendo perfil...');
-      authService.getProfile()
-        .then((response: { data: User }) => {
-          console.log('✅ Perfil obtenido:', response.data.usuario?.username || 'Usuario');
-          setUser(response.data);
-        })
-        .catch((error) => {
-          console.log('❌ Error al obtener perfil, limpiando token:', error);
-          localStorage.removeItem('authToken');
-        })
-        .finally(() => {
-          setLoading(false);
-          setInitialized(true);
-        });
-    } else {
-      console.log('🚫 No hay token, usuario no autenticado');
-      setLoading(false);
-      setInitialized(true);
-    }
-  }, [initialized]);
+    const checkAuth = async () => {
+        console.log('🔍 Verificando autenticación inicial...');
+        const token = localStorage.getItem('authToken');
+        if (token) {
+            console.log('🎟️ Token encontrado, obteniendo perfil...');
+            try {
+                const response = await authService.getProfile();
+                console.log('✅ Perfil obtenido:', response.data.usuario?.username || 'Usuario');
+                setUser(response.data);
+            } catch (error) {
+                console.log('❌ Error al obtener perfil, limpiando token:', error);
+                localStorage.removeItem('authToken');
+                setUser(null);
+            }
+        } else {
+            console.log('🚫 No hay token, usuario no autenticado');
+        }
+        setLoading(false);
+    };
+    checkAuth();
+  }, []);
 
   const login = async (username: string, password: string): Promise<boolean> => {
     console.log('🔑 Intentando login con:', username);
@@ -87,49 +74,38 @@ export function useAuthState() {
       console.log('✅ Token obtenido, guardando...');
       localStorage.setItem('authToken', token);
       
-      // Obtener perfil del usuario con el token
       console.log('👤 Obteniendo perfil del usuario...');
       const profileResponse = await authService.getProfile();
-      const userData = profileResponse.data;
       
-      console.log('✅ Login exitoso para usuario:', userData.usuario?.username || 'Usuario');
-      setUser(userData);
+      console.log('✅ Login exitoso para usuario:', profileResponse.data.usuario?.username || 'Usuario');
+      setUser(profileResponse.data);
       return true;
     } catch (error) {
       console.error('❌ Login fallido:', error);
-      // Limpiar token si algo sale mal
       localStorage.removeItem('authToken');
       return false;
     }
   };
 
-  const logout = () => {
+  const logout = async () => {
     console.log('🚪 Cerrando sesión de usuario:', user?.usuario?.username || 'Usuario');
-    authService.logout();
-    setUser(null);
-    setInitialized(false); // Permitir re-inicialización
+    try {
+        await authService.logout();
+        console.log('✅ Token invalidado en el servidor.');
+    } catch (error) {
+        console.error('❌ Error al cerrar sesión en el servidor:', error);
+    } finally {
+        localStorage.removeItem('authToken');
+        setUser(null);
+        // Redirigir al login
+        window.location.href = '/login';
+    }
   };
 
   const hasRole = (role: string): boolean => {
-    // Mapear roles del backend a los roles esperados por el frontend
-    const backendRole = user?.rol?.toLowerCase();
-    const frontendRole = role.toLowerCase();
-    
-    // El backend podría devolver roles diferentes, vamos a hacer una verificación más flexible
-    if (frontendRole === 'propietario') {
-      return backendRole === 'propietario' || backendRole === 'admin' || backendRole === 'otro';
-    }
-    if (frontendRole === 'residente') {
-      return backendRole === 'residente' || backendRole === 'propietario' || backendRole === 'otro';
-    }
-    if (frontendRole === 'seguridad') {
-      return backendRole === 'seguridad' || backendRole === 'otro';
-    }
-    if (frontendRole === 'mantenimiento') {
-      return backendRole === 'mantenimiento' || backendRole === 'otro';
-    }
-    
-    return backendRole === frontendRole;
+    // SOLUCIÓN: Comparar siempre en minúsculas para evitar errores.
+    const userRole = user?.rol?.toLowerCase() || '';
+    return userRole === role.toLowerCase();
   };
 
   return {

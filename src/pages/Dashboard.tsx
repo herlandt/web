@@ -88,7 +88,7 @@ export default function Dashboard() {
     <div className="dashboard">
       <div className="dashboard-header">
         <h1>
-          {obtenerSaludo()}, {user?.first_name || user?.username}! 👋
+          {obtenerSaludo()}, {user?.usuario?.first_name || user?.usuario?.username}! 👋
         </h1>
         <p>Aquí tienes un resumen de la actividad del condominio</p>
       </div>

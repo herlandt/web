@@ -130,7 +130,7 @@ export default function MantenimientoPage() {
                   <td>{ticket.asignadoA || 'Sin asignar'}</td>
                   <td>{new Date(ticket.fechaCreacion).toLocaleDateString('es-CO')}</td>
                   <td>
-                    {permisos.canAssignTickets && ticket.estado === 'PENDIENTE' && (
+                    {permisos.isAdmin && ticket.estado === 'PENDIENTE' && (
                       <button className="btn-asignar">👤 Asignar</button>
                     )}
                     {ticket.estado === 'EN_PROGRESO' && (

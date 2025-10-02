@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuthState, usePermissions } from '../../hooks/useAuth';
-import type { User } from '../../services/api';
+import type { UserProfile } from '../../services/api';
 import './Navigation.css';
 
 interface NavigationProps {
-  user: User | null;
+  user: UserProfile | null;
 }
 
 export default function Navigation({ user }: NavigationProps) {
@@ -53,19 +53,30 @@ export default function Navigation({ user }: NavigationProps) {
       permitido: permisos.canAccessSecurity
     },
     {
+      ruta: '/vehicle-testing',
+      titulo: 'Testing IA',
+      icono: '🔬',
+      permitido: permisos.canAccessSecurity // Solo visible para roles de seguridad/admin
+    },
+    {
       ruta: '/mantenimiento',
       titulo: 'Mantenimiento',
       icono: '🔧',
       permitido: permisos.canAccessMaintenance
+    },
+    {
+      ruta: '/avisos',
+      titulo: 'Avisos',
+      icono: '📢',
+      permitido: true // Todos pueden ver avisos
     }
   ];
 
   const obtenerNombreRol = (rol: string) => {
     const roles: Record<string, string> = {
-      'PROPIETARIO': 'Administrador',
-      'RESIDENTE': 'Residente',
-      'SEGURIDAD': 'Seguridad',
-      'MANTENIMIENTO': 'Mantenimiento'
+      'propietario': 'Administrador',
+      'inquilino': 'Inquilino', 
+      'otro': 'Otro'
     };
     return roles[rol] || rol;
   };
@@ -106,14 +117,14 @@ export default function Navigation({ user }: NavigationProps) {
         <div className="nav-user">
           <div className="user-info">
             <div className="user-avatar">
-              {user?.first_name?.charAt(0) || user?.username?.charAt(0) || '👤'}
+              {user?.usuario?.first_name?.charAt(0) || user?.usuario?.username?.charAt(0) || '👤'}
             </div>
             <div className="user-details">
               <div className="user-name">
-                {user?.first_name} {user?.last_name}
+                {user?.usuario?.first_name} {user?.usuario?.last_name}
               </div>
               <div className="user-role">
-                {obtenerNombreRol(user?.role || '')}
+                {obtenerNombreRol(user?.rol || '')}
               </div>
             </div>
           </div>

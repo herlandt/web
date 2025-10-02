@@ -7,6 +7,9 @@ import UsuariosPage from "./pages/UsuariosPage";
 import FinanzasPage from "./pages/FinanzasPage";
 import SeguridadPage from "./pages/SeguridadPage";
 import MantenimientoPage from "./pages/MantenimientoPage";
+import AvisosPage from "./pages/AvisosPage";
+import AvisoDetailPage from "./pages/AvisoDetailPage";
+import VehicleTestingPage from "./pages/VehicleTestingPage";
 import Navigation from "./components/layout/Navigation";
 import LoadingSpinner from "./components/shared/LoadingSpinner";
 import "./App.css";
@@ -41,6 +44,9 @@ function AppContent() {
             <Route path="/finanzas" element={<FinanzasPage />} />
             <Route path="/seguridad" element={<SeguridadPage />} />
             <Route path="/mantenimiento" element={<MantenimientoPage />} />
+            <Route path="/avisos" element={<AvisosPage />} />
+            <Route path="/avisos/:id" element={<AvisoDetailPage />} />
+            <Route path="/vehicle-testing" element={<VehicleTestingPage />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>
         </main>

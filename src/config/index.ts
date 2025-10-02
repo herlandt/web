@@ -8,6 +8,11 @@ export const config = {
     retries: 3,
   },
 
+  // IA Security Configuration
+  iaConfig: {
+    apiKey: import.meta.env.VITE_SECURITY_API_KEY || 'MI_CLAVE_SUPER_SECRETA_12345',
+  },
+
   // Authentication
   auth: {
     tokenKey: 'authToken',
@@ -109,41 +114,70 @@ export const permissions = {
   }
 };
 
-// API Endpoints Configuration
+// API Endpoints Configuration - ACTUALIZADO SEGÚN openapi_schema_actualizado_2025.yaml
 export const endpoints = {
   auth: {
     login: '/login/',
-    logout: '/logout/',
+    logout: '/logout/', // Nuevo endpoint para logout
     profile: '/usuarios/perfil/',
     register: '/usuarios/registro/',
   },
   users: {
-    list: '/usuarios/',
-    residents: '/usuarios/residentes/',
-    create: '/usuarios/',
-    detail: (id: number) => `/usuarios/${id}/`,
+    // SOLUCIÓN: El endpoint para CREAR un residente es el mismo que para LISTAR.
+    create: '/usuarios/residentes/', // ANTES ERA: '/usuarios/'
+    
+    // El resto ya está correcto
+    list: '/usuarios/residentes/', 
+    detail: (id: number) => `/usuarios/residentes/${id}/`, // <-- ¡ESTA ES LA CORRECCIÓN CLAVE!
+    // El endpoint de residentes ahora es un filtro sobre /usuarios/
+    residents: '/usuarios/residentes/', // Mantener por si se usa, pero el schema sugiere filtrar /usuarios/
   },
   finance: {
     expenses: '/finanzas/gastos/',
     payments: '/finanzas/pagos/',
-    reports: '/finanzas/reportes/',
-    registerPayment: (id: number) => `/finanzas/gastos/${id}/registrar_pago/`,
+    reports: '/finanzas/reportes/resumen/', // Endpoint específico para resumen
+    fines: '/finanzas/multas/', // Endpoint para multas
+    // AÑADIR ESTAS DOS LÍNEAS
+    income: '/finanzas/ingresos/',      // Para Ingresos
+    expenses_general: '/finanzas/egresos/', // Para Egresos (gastos generales del condominio)
   },
   security: {
     visitors: '/seguridad/visitantes/',
     visits: '/seguridad/visitas/',
-    accessControl: '/seguridad/controles-acceso/',
+    accessControl: '/seguridad/control-acceso-vehicular/', // Endpoint actualizado
     facialRecognition: '/seguridad/ia/verificar-rostro/',
+    // --- AÑADIR ESTA NUEVA SECCIÓN PARA VEHÍCULOS ---
+    vehicles: {
+      list: '/seguridad/vehiculos/',
+      create: '/seguridad/vehiculos/',
+      detail: (id: number) => `/seguridad/vehiculos/${id}/`,
+    },
+    // Endpoints de IA para control vehicular
+    controlVehicularIA: '/seguridad/ia/control-vehicular/',
+    procesarImagenIA: '/seguridad/ia/procesar-imagen/', // Endpoint específico para imágenes
   },
   maintenance: {
     tickets: '/mantenimiento/solicitudes/',
     assign: (id: number) => `/mantenimiento/solicitudes/${id}/asignar/`,
     changeStatus: (id: number) => `/mantenimiento/solicitudes/${id}/cambiar_estado/`,
+    staff: '/mantenimiento/personal/',
   },
   properties: {
     list: '/condominio/propiedades/',
-    announcements: '/condominio/avisos/',
+    announcements: '/condominio/avisos/', // Ya existe, lo usaremos como base
     commonAreas: '/condominio/areas-comunes/',
+  },
+
+  // AÑADIR ESTA NUEVA SECCIÓN
+  announcements: {
+    list: '/condominio/avisos/',
+    create: '/condominio/avisos/',
+    detail: (id: number) => `/condominio/avisos/${id}/`,
+    stats: (id: number) => `/condominio/avisos/${id}/estadisticas_lectura/`,
+    markAsRead: (id: number) => `/condominio/avisos/${id}/marcar_como_leido/`,
+  },
+  audit: {
+    log: '/auditoria/bitacora/'
   }
 };
 
